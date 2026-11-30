@@ -1,3 +1,4 @@
+require 'webmock/rspec'
 require 'fintoc/base_client'
 
 RSpec.describe Fintoc::BaseClient do
@@ -216,7 +217,7 @@ RSpec.describe Fintoc::BaseClient do
           server_error?: false,
           code: 401
         )
-        allow(mock_headers).to receive(:get).with('link').and_return(nil)
+        allow(mock_headers).to receive_messages(get: nil, to_h: {})
         allow(client).to receive(:make_request).and_return(mock_response)
       end
 
@@ -233,7 +234,8 @@ RSpec.describe Fintoc::BaseClient do
           body: {
             error: { code:, message: 'Request failed', doc_url: 'https://docs.fintoc.com/errors' }
           }.to_json,
-          status: mock_status
+          status: mock_status,
+          headers: instance_double(HTTP::Headers, to_h: {})
         )
         allow(mock_status).to receive_messages(
           client_error?: status < 500, server_error?: status >= 500, code: status
@@ -265,6 +267,48 @@ RSpec.describe Fintoc::BaseClient do
 
         expect_error(
           Fintoc::Errors::InternalServerError, status: 503, code: 'internal_server_error'
+        )
+      end
+    end
+
+    context 'when an error response comes from the API or from a proxy in front of it' do
+      let(:url) { 'https://api.fintoc.com/v2/transfers' }
+      let(:response_headers) { { 'Content-Type' => 'text/html', 'Via' => '1.1 proxy' } }
+
+      def stub_error(status, body)
+        stub_request(:post, url).to_return(status:, body:, headers: response_headers)
+      end
+
+      def raise_error_with(klass, **attributes)
+        raise_error(an_instance_of(klass).and(have_attributes(**attributes)))
+      end
+
+      {
+        'an HTML page from a proxy' => [503, '<html>Service Unavailable</html>'],
+        'an empty body on a client error' => [403, ''],
+        'JSON without an error object' => [503, { message: 'Idempotency lock' }.to_json],
+        'JSON whose error is not an object' => [502, { error: 'Bad gateway' }.to_json],
+        'a JSON array' => [500, [].to_json]
+      }.each do |description, (status, body)|
+        it "raises FintocError with the full response for #{description}" do
+          stub_error(status, body)
+
+          expect { client.request('post', version: :v2).call('transfers') }.to raise_error_with(
+            Fintoc::Errors::FintocError,
+            status:, code: nil, body:, headers: hash_including(response_headers),
+            message: /Unexpected HTTP #{status} response/
+          )
+        end
+      end
+
+      it 'keeps the API error class and message and adds the full response' do
+        body = { error: { code: 'insufficient_balance', message: 'Not enough funds' } }.to_json
+        stub_error(409, body)
+
+        expect { client.request('post', version: :v2).call('transfers') }.to raise_error_with(
+          Fintoc::Errors::InsufficientBalanceError,
+          status: 409, code: 'insufficient_balance', body:, message: /Not enough funds/,
+          headers: hash_including(response_headers)
         )
       end
     end
