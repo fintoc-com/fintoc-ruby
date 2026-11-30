@@ -5,10 +5,11 @@ module Fintoc
     class FintocError < StandardError
       # HTTP status of the API response (Integer), or nil when not raised from a response.
       # API error code, such as 'invalid_institution_id' (String), or nil.
-      attr_reader :status, :code
+      attr_reader :status, :code, :body, :headers
 
       def initialize(
-        message, doc_url = Fintoc::Constants::GENERAL_DOC_URL, status: nil, code: nil
+        message, doc_url = Fintoc::Constants::GENERAL_DOC_URL,
+        status: nil, code: nil, body: nil, headers: nil
       )
         super(message)
 
@@ -16,6 +17,8 @@ module Fintoc
         @doc_url = doc_url
         @status = status
         @code = code
+        @body = body
+        @headers = headers
       end
 
       def message

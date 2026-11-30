@@ -20,21 +20,24 @@ RSpec.describe Fintoc::Errors do
       .with_message(%r{https://docs.fintoc.com/reference/errors}))
   end
 
-  it 'leaves status and code nil when built with positional arguments only' do
+  it 'leaves status, code, body and headers nil when built with positional arguments only' do
     errors = [
       Fintoc::Errors::InvalidRequestError.new(error[:message]),
       Fintoc::Errors::InvalidRequestError.new(error[:message], error[:doc_url])
     ]
 
-    expect(errors).to all(have_attributes(status: nil, code: nil))
+    expect(errors).to all(have_attributes(status: nil, code: nil, body: nil, headers: nil))
   end
 
-  it 'exposes status and code passed as keywords' do
+  it 'exposes status, code, body and headers passed as keywords' do
     error_instance = Fintoc::Errors::InvalidRequestError.new(
-      error[:message], error[:doc_url], status: 400, code: 'invalid_request_error'
+      error[:message], error[:doc_url],
+      status: 400, code: 'invalid_request_error', body: '{}', headers: { 'Via' => '1.1 proxy' }
     )
 
-    expect(error_instance).to have_attributes(status: 400, code: 'invalid_request_error')
+    expect(error_instance).to have_attributes(
+      status: 400, code: 'invalid_request_error', body: '{}', headers: { 'Via' => '1.1 proxy' }
+    )
     expect(error_instance.message).to include('Missing required param: link_token', error[:doc_url])
   end
 end
