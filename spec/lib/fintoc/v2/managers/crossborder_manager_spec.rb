@@ -12,7 +12,8 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
     fixture('crossborder_beneficiary').merge(
       account_scheme: 'evm_address', currency: 'USDT', network: 'polygon',
       account_identifier: evm_wallet, account_last4: nil, bank_name: nil,
-      routing_number: nil, address: nil
+      routing_number: nil, address: nil, country: nil, bank_account_type: nil,
+      payout_rail: nil
     )
   end
 
@@ -41,6 +42,18 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
       beneficiary = Fintoc::V2::CrossborderBeneficiary.new(**evm_payload)
       expect(beneficiary.to_s)
         .to eq("Crossborder beneficiary (#{evm_payload[:id]}) - polygon #{evm_wallet}")
+    end
+
+    it 'exposes cn_hk_bank beneficiary details' do
+      payload = fixture('crossborder_beneficiary').merge(
+        account_scheme: 'cn_hk_bank', country: 'HK', bank_account_type: 'savings',
+        payout_rail: 'swift', bic: 'HSBCHKHHHKH', bank_name: 'HSBC', routing_number: nil,
+        address: { street_line1: '1 Queen\'s Road Central', street_line2: nil,
+                   city: 'Hong Kong', state: nil, postal_code: nil, country: 'HK' }
+      )
+      beneficiary = Fintoc::V2::CrossborderBeneficiary.new(**payload)
+      expect(beneficiary).to have_attributes(payload)
+      expect(beneficiary.to_s).to eq("Crossborder beneficiary (#{payload[:id]}) - HSBC ****6789")
     end
   end
 

@@ -4,6 +4,7 @@
   "mode": "live",
   "account_scheme": "us_aba",
   "currency": "USD",
+  "country": "US",
   "network": null,
   "holder_type": "business",
   "business_name": "Acme LLC",
@@ -11,6 +12,9 @@
   "last_name": null,
   "bank_name": "JPMorgan Chase Bank, N.A.",
   "routing_number": "021000021",
+  "bic": null,
+  "bank_account_type": "checking",
+  "payout_rail": "local",
   "account_identifier": null,
   "account_last4": "6789",
   "address": {
