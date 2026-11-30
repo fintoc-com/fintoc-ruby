@@ -26,6 +26,8 @@ module Fintoc
       end
     end
 
+    class UnexpectedResponseError < FintocError; end
+
     # 400 Bad Request Errors
     class InvalidRequestError < FintocError; end
     class InvalidCurrencyError < FintocError; end

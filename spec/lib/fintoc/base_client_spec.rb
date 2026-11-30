@@ -290,11 +290,11 @@ RSpec.describe Fintoc::BaseClient do
         'JSON whose error is not an object' => [502, { error: 'Bad gateway' }.to_json],
         'a JSON array' => [500, [].to_json]
       }.each do |description, (status, body)|
-        it "raises FintocError with the full response for #{description}" do
+        it "raises UnexpectedResponseError with the full response for #{description}" do
           stub_error(status, body)
 
           expect { client.request('post', version: :v2).call('transfers') }.to raise_error_with(
-            Fintoc::Errors::FintocError,
+            Fintoc::Errors::UnexpectedResponseError,
             status:, code: nil, body:, headers: hash_including(response_headers),
             message: /Unexpected HTTP #{status} response/
           )

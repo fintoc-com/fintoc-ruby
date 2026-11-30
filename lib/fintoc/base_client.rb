@@ -152,7 +152,7 @@ module Fintoc
       error = api_error(body)
 
       unless error
-        raise Fintoc::Errors::FintocError.new(
+        raise Fintoc::Errors::UnexpectedResponseError.new(
           "Unexpected HTTP #{status} response without a Fintoc API error", status:, body:, headers:
         )
       end
