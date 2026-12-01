@@ -19,6 +19,20 @@ RSpec.describe Fintoc::V1::PaymentIntent do
     end
   end
 
+  describe '#fee' do
+    it 'exposes the fee as sent' do
+      resource = described_class.new(id: 'pi_123', object: 'payment_intent', fee: 3450)
+
+      expect(resource.fee).to eq(3450)
+    end
+
+    it 'defaults to nil when absent' do
+      resource = described_class.new(id: 'pi_123', object: 'payment_intent')
+
+      expect(resource.fee).to be_nil
+    end
+  end
+
   describe '#to_s' do
     let(:resource) do
       described_class.new(id: 'resource_123', object: 'payment_intent', status: 'succeeded')

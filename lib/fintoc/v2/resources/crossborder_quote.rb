@@ -2,10 +2,10 @@ module Fintoc
   module V2
     class CrossborderQuote
       attr_reader :id, :object, :mode, :status, :direction, :source_amount, :source_currency,
-                  :target_amount, :target_currency, :exchange_rate, :fees, :kind,
+                  :target_amount, :target_currency, :exchange_rate, :fees, :kind, :network,
                   :transfer_id, :expires_at, :created_at
 
-      def initialize(
+      def initialize( # rubocop:disable Metrics/MethodLength
         id:,
         object:,
         mode: nil,
@@ -18,6 +18,7 @@ module Fintoc
         exchange_rate: nil,
         fees: nil,
         kind: nil,
+        network: nil,
         transfer_id: nil,
         expires_at: nil,
         created_at: nil,
@@ -35,6 +36,7 @@ module Fintoc
         @exchange_rate = exchange_rate
         @fees = fees
         @kind = kind
+        @network = network
         @transfer_id = transfer_id
         @expires_at = expires_at
         @created_at = created_at

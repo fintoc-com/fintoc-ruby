@@ -610,15 +610,21 @@ wallet = client.v2.crossborder.beneficiaries.create(
 
 quote = client.v2.crossborder.quotes.create(direction: 'mx_to_usd', source_amount: 200001)
 quote = client.v2.crossborder.quotes.get(quote.id)
+# USDT/USDC quotes accept a network: polygon (default), ethereum or bsc (USDT only)
+usdc_quote = client.v2.crossborder.quotes.create(
+  direction: 'usdc_to_mx', source_amount: 20000000, network: 'ethereum'
+)
 
 transfer = client.v2.crossborder.transfers.create(
   quote_id: quote.id, beneficiary_id: beneficiary.id, reference: 'Factura 123'
 )
+# usdt_to_mx and usdc_to_mx transfers require the network where the payer sends the funds
+client.v2.crossborder.transfers.create(quote_id: usdc_quote.id, network: 'ethereum')
 transfer.funding_instructions[:clabe]
 transfers = client.v2.crossborder.transfers.list(status: %w[pending_funds failed], direction: 'mx_to_usd')
 transfer = client.v2.crossborder.transfers.get('crossborder_transfer_id')
 
-# usdt_to_mx transfers waiting for their USDT can be canceled
+# usdt_to_mx and usdc_to_mx transfers waiting for their funds can be canceled
 client.v2.crossborder.transfers.cancel('crossborder_transfer_id')
 # Test mode only: simulates the arrival of the pesos of a usdt_to_mx transfer
 client.v2.crossborder.transfers.simulate_credit('crossborder_transfer_id')

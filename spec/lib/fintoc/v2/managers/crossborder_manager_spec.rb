@@ -158,6 +158,25 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
       end
     end
 
+    describe '#create with a network' do
+      let(:params) { { direction: 'mx_to_usdc', source_amount: 200001, network: 'ethereum' } }
+      let(:usdc_payload) do
+        payload.merge(direction: 'mx_to_usdc', network: 'ethereum', target_currency: 'USDC',
+                      target_amount: 9313000)
+      end
+
+      before do
+        stub_request(:post, "#{base_url}/quotes")
+          .with(body: params.to_json)
+          .to_return(status: 201, body: usdc_payload.to_json, headers: headers)
+      end
+
+      it 'forwards the network and exposes it' do
+        expect(manager.create(**params))
+          .to be_a(Fintoc::V2::CrossborderQuote).and have_attributes(usdc_payload)
+      end
+    end
+
     describe '#get' do
       before do
         stub_request(:get, "#{base_url}/quotes/#{payload[:id]}")
