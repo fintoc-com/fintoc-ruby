@@ -48,12 +48,10 @@ module Fintoc
         response = make_request(method, resource, parameters, version:, use_jws:, idempotency_key:)
         next nil if response.status.no_content?
 
+        status = response.status
+        raise_response_error(response) if status.client_error? || status.server_error?
+
         content = JSON.parse(response.body, symbolize_names: true)
-
-        if response.status.client_error? || response.status.server_error?
-          raise_custom_error(content[:error], response.status.code)
-        end
-
         @link_headers = response.headers.get('link')
         content
       end
@@ -147,10 +145,29 @@ module Fintoc
       value.respond_to?(:read) || (value.is_a?(String) && File.file?(value))
     end
 
-    def raise_custom_error(error, status)
+    def raise_response_error(response)
+      status = response.status.code
+      body = response.body.to_s
+      headers = response.headers.to_h
+      error = api_error(body)
+
+      unless error
+        raise Fintoc::Errors::UnexpectedResponseError.new(
+          "Unexpected HTTP #{status} response without a Fintoc API error", status:, body:, headers:
+        )
+      end
+
       raise error_class(error[:code]).new(
-        error[:message], error[:doc_url], status:, code: error[:code]
+        error[:message], error[:doc_url], status:, code: error[:code], body:, headers:
       )
+    end
+
+    def api_error(body)
+      content = JSON.parse(body, symbolize_names: true)
+      error = content[:error] if content.is_a?(Hash)
+      error if error.is_a?(Hash)
+    rescue JSON::ParserError
+      nil
     end
 
     def error_class(snake_code)
