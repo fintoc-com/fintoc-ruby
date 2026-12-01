@@ -27,6 +27,7 @@
   "customer_email": "customer@example.com",
   "error_reason": null,
   "expires_at": null,
+  "fee": 150,
   "invoices": [],
   "metadata": {},
   "mode": "live",

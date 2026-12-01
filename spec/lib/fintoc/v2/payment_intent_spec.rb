@@ -7,6 +7,11 @@ RSpec.describe Fintoc::V2::PaymentIntent do
 
       expect(resource).to have_attributes(split: nil, split_applied: nil)
     end
+
+    it 'exposes the fee, defaulting to nil when absent' do
+      expect(described_class.new(id: 'pi_123', object: 'payment_intent', fee: 0).fee).to eq(0)
+      expect(described_class.new(id: 'pi_123', object: 'payment_intent').fee).to be_nil
+    end
   end
 
   describe '#to_s' do

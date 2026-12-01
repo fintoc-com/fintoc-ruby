@@ -3,7 +3,8 @@ module Fintoc
     class CrossborderBeneficiary
       attr_reader :id, :object, :mode, :account_scheme, :currency, :network, :holder_type,
                   :business_name, :first_name, :last_name, :bank_name, :routing_number,
-                  :account_identifier, :account_last4, :address, :archived_at, :created_at
+                  :account_identifier, :account_last4, :address, :archived_at, :created_at,
+                  :country, :bank_account_type, :payout_rail, :bic
 
       def initialize( # rubocop:disable Metrics/MethodLength
         id:,
@@ -23,6 +24,10 @@ module Fintoc
         address: nil,
         archived_at: nil,
         created_at: nil,
+        country: nil,
+        bank_account_type: nil,
+        payout_rail: nil,
+        bic: nil,
         **
       )
         @id = id
@@ -42,6 +47,10 @@ module Fintoc
         @address = address
         @archived_at = archived_at
         @created_at = created_at
+        @country = country
+        @bank_account_type = bank_account_type
+        @payout_rail = payout_rail
+        @bic = bic
       end
 
       def archived?

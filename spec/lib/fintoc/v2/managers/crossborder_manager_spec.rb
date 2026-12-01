@@ -12,7 +12,8 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
     fixture('crossborder_beneficiary').merge(
       account_scheme: 'evm_address', currency: 'USDT', network: 'polygon',
       account_identifier: evm_wallet, account_last4: nil, bank_name: nil,
-      routing_number: nil, address: nil
+      routing_number: nil, address: nil, country: nil, bank_account_type: nil,
+      payout_rail: nil
     )
   end
 
@@ -41,6 +42,18 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
       beneficiary = Fintoc::V2::CrossborderBeneficiary.new(**evm_payload)
       expect(beneficiary.to_s)
         .to eq("Crossborder beneficiary (#{evm_payload[:id]}) - polygon #{evm_wallet}")
+    end
+
+    it 'exposes cn_hk_bank beneficiary details' do
+      payload = fixture('crossborder_beneficiary').merge(
+        account_scheme: 'cn_hk_bank', country: 'HK', bank_account_type: 'savings',
+        payout_rail: 'swift', bic: 'HSBCHKHHHKH', bank_name: 'HSBC', routing_number: nil,
+        address: { street_line1: '1 Queen\'s Road Central', street_line2: nil,
+                   city: 'Hong Kong', state: nil, postal_code: nil, country: 'HK' }
+      )
+      beneficiary = Fintoc::V2::CrossborderBeneficiary.new(**payload)
+      expect(beneficiary).to have_attributes(payload)
+      expect(beneficiary.to_s).to eq("Crossborder beneficiary (#{payload[:id]}) - HSBC ****6789")
     end
   end
 
@@ -142,6 +155,25 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
       it 'creates the quote' do
         expect(manager.create(**params, idempotency_key: 'quote-create'))
           .to be_a(Fintoc::V2::CrossborderQuote).and have_attributes(payload)
+      end
+    end
+
+    describe '#create with a network' do
+      let(:params) { { direction: 'mx_to_usdc', source_amount: 200001, network: 'ethereum' } }
+      let(:usdc_payload) do
+        payload.merge(direction: 'mx_to_usdc', network: 'ethereum', target_currency: 'USDC',
+                      target_amount: 9313000)
+      end
+
+      before do
+        stub_request(:post, "#{base_url}/quotes")
+          .with(body: params.to_json)
+          .to_return(status: 201, body: usdc_payload.to_json, headers: headers)
+      end
+
+      it 'forwards the network and exposes it' do
+        expect(manager.create(**params))
+          .to be_a(Fintoc::V2::CrossborderQuote).and have_attributes(usdc_payload)
       end
     end
 

@@ -9,6 +9,7 @@
   "customer_email": "jon.snow@example.com",
   "error_reason": null,
   "expires_at": null,
+  "fee": 3450,
   "invoices": [],
   "metadata": {
     "order_id": "9182"

@@ -2,7 +2,7 @@ module Fintoc
   module V2
     class PaymentIntent
       attr_reader :id, :object, :amount, :business_profile, :created_at, :currency, :customer,
-                  :customer_email, :customer_phone, :error_reason, :expires_at, :invoices,
+                  :customer_email, :customer_phone, :error_reason, :expires_at, :fee, :invoices,
                   :metadata, :mode, :next_action, :payment_method, :payment_type,
                   :payment_type_options, :recipient_account, :reference_id, :sender_account,
                   :split, :split_applied, :status, :transaction_date, :widget_token
@@ -19,6 +19,7 @@ module Fintoc
         customer_phone: nil,
         error_reason: nil,
         expires_at: nil,
+        fee: nil,
         invoices: nil,
         metadata: nil,
         mode: nil,
@@ -47,6 +48,7 @@ module Fintoc
         @customer_phone = customer_phone
         @error_reason = error_reason
         @expires_at = expires_at
+        @fee = fee
         @invoices = invoices
         @metadata = metadata
         @mode = mode
