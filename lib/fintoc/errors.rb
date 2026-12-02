@@ -143,6 +143,7 @@ module Fintoc
     class RecipientBlockedAccountError < FintocError; end
     class InvalidAccountVerificationError < FintocError; end
     class PaymentMethodNotRefundableError < FintocError; end
+    class ForbiddenError < FintocError; end
 
     # 404 Not Found Errors
     class MissingResourceError < FintocError; end
@@ -271,6 +272,7 @@ module Fintoc
     # 503 Service Unavailable Errors
     class ProviderOutcomeUnknownError < FintocError; end
     class ProviderUnavailableError < FintocError; end
+    class InstallmentsTemporarilyUnavailableError < FintocError; end
 
     # Webhook Errors
     class WebhookSignatureError < FintocError; end

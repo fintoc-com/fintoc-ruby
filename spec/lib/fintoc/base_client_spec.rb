@@ -495,7 +495,9 @@ RSpec.describe Fintoc::BaseClient do
       'usdt_collection_already_open' => 'UsdtCollectionAlreadyOpenError',
       'payment_method_canceled' => 'PaymentMethodCanceledError',
       'charge_processing_fee_not_allowed' => 'ChargeProcessingFeeNotAllowedError',
-      'invalid_phone_number' => 'InvalidPhoneNumberError'
+      'invalid_phone_number' => 'InvalidPhoneNumberError',
+      'forbidden' => 'ForbiddenError',
+      'installments_temporarily_unavailable' => 'InstallmentsTemporarilyUnavailableError'
     }.each do |code, klass|
       it "resolves the #{code} error" do
         expect(client.send(:error_class, code)).to eq(Fintoc::Errors.const_get(klass))
