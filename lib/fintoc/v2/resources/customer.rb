@@ -1,14 +1,15 @@
 module Fintoc
   module V2
     class Customer
-      attr_reader :id, :object, :address, :created_at, :email, :metadata, :mode, :name, :phone,
-                  :tax_id
+      attr_reader :id, :object, :address, :created_at, :default_payment_method, :email, :metadata,
+                  :mode, :name, :phone, :tax_id
 
       def initialize(
         id:,
         object:,
         address: nil,
         created_at: nil,
+        default_payment_method: nil,
         email: nil,
         metadata: nil,
         mode: nil,
@@ -21,6 +22,7 @@ module Fintoc
         @object = object
         @address = address
         @created_at = created_at
+        @default_payment_method = default_payment_method
         @email = email
         @metadata = metadata
         @mode = mode
