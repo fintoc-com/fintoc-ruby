@@ -103,6 +103,7 @@ module Fintoc
     class SplitNotAvailableError < FintocError; end
     class SplitSumMismatchError < FintocError; end
     class CreditSimulationUnavailableError < FintocError; end
+    class DepositSimulationUnavailableError < FintocError; end
 
     # 401 Unauthorized Errors
     class AuthenticationError < FintocError; end
@@ -194,6 +195,10 @@ module Fintoc
     class NoCardSubmittedError < FintocError; end
     class QuoteAlreadyAcceptedError < FintocError; end
     class CreditAlreadySimulatedError < FintocError; end
+    class DepositAlreadySimulatedError < FintocError; end
+    class PayoutItemsNotReadyError < FintocError; end
+    class PayoutItemsUnavailableError < FintocError; end
+    class PayoutItemsUnsupportedError < FintocError; end
     class TransferNotCancellableError < FintocError; end
     class UsdtCollectionAlreadyOpenError < FintocError; end
 

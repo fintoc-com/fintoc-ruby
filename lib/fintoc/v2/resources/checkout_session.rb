@@ -5,8 +5,8 @@ module Fintoc
                   :created_at, :currency, :customer, :customer_email, :customer_phone, :expires_at,
                   :flow, :line_items, :metadata, :mode, :payment_method, :payment_method_options,
                   :payment_method_types, :payment_resource, :redirect_url, :save_payment_method,
-                  :session_token, :setup_intent, :split, :split_applied, :status, :subscription,
-                  :success_url, :trial_end
+                  :session_token, :set_as_default, :setup_intent, :split, :split_applied, :status,
+                  :subscription, :success_url, :trial_end
 
       def initialize( # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
         id:,
@@ -32,6 +32,7 @@ module Fintoc
         redirect_url: nil,
         save_payment_method: nil,
         session_token: nil,
+        set_as_default: nil,
         setup_intent: nil,
         split: nil,
         split_applied: nil,
@@ -64,6 +65,7 @@ module Fintoc
         @redirect_url = redirect_url
         @save_payment_method = save_payment_method
         @session_token = session_token
+        @set_as_default = set_as_default
         @setup_intent = setup_intent
         @split = split
         @split_applied = split_applied

@@ -312,5 +312,24 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
           .to be_a(Fintoc::V2::CrossborderTransfer).and have_attributes(in_progress)
       end
     end
+
+    describe '#simulate_deposit' do
+      let(:deposited) do
+        payload.merge(mode: 'test', direction: 'usdc_to_mx', status: 'in_progress',
+                      funds_received_at: '2026-12-02T12:00:00Z',
+                      beneficiary: nil, funding_instructions: nil)
+      end
+
+      before do
+        stub_request(:post, "#{collection_url}/#{payload[:id]}/simulate_deposit")
+          .with(headers: { 'Idempotency-Key' => 'deposit-key' })
+          .to_return(body: deposited.to_json, headers: headers)
+      end
+
+      it 'returns the transfer' do
+        expect(manager.simulate_deposit(payload[:id], idempotency_key: 'deposit-key'))
+          .to be_a(Fintoc::V2::CrossborderTransfer).and have_attributes(deposited)
+      end
+    end
   end
 end

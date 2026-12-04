@@ -74,4 +74,32 @@ RSpec.describe Fintoc::V2::Managers::CustomersManager do
         .to be_a(Fintoc::V2::Customer).and have_attributes(updated_payload)
     end
   end
+
+  describe '#update with a default payment method' do
+    let(:updated_payload) { payload.merge(default_payment_method: 'pm_123') }
+
+    before do
+      stub_request(:patch, resource_url)
+        .with(body: { default_payment_method: 'pm_123' })
+        .to_return(body: updated_payload.to_json, headers: headers)
+    end
+
+    it 'sends only the given fields and returns the customer' do
+      expect(manager.update(payload[:id], default_payment_method: 'pm_123'))
+        .to be_a(Fintoc::V2::Customer).and have_attributes(updated_payload)
+    end
+  end
+
+  describe '#update clearing the default payment method' do
+    before do
+      stub_request(:patch, resource_url)
+        .with(body: { default_payment_method: nil })
+        .to_return(body: payload.merge(default_payment_method: nil).to_json, headers: headers)
+    end
+
+    it 'sends an explicit null' do
+      expect(manager.update(payload[:id], default_payment_method: nil))
+        .to have_attributes(default_payment_method: nil)
+    end
+  end
 end

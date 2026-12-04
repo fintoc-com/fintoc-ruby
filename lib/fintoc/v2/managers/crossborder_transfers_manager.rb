@@ -40,6 +40,13 @@ module Fintoc
           build_transfer(data)
         end
 
+        # Test mode only.
+        def simulate_deposit(transfer_id, idempotency_key: nil)
+          data = @client.post(version: :v2, idempotency_key:)
+                        .call("crossborder/transfers/#{transfer_id}/simulate_deposit")
+          build_transfer(data)
+        end
+
         private
 
         def build_transfer(data)

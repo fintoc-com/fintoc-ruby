@@ -58,4 +58,43 @@ RSpec.describe Fintoc::V1::Managers::PayoutsManager do
                   ])
     end
   end
+
+  describe '#list_items' do
+    let(:item) { fixture('payout_item') }
+    let(:items_url) { "#{collection_url}/#{payload[:id]}/items" }
+
+    context 'with filters' do
+      before do
+        stub_request(:get, "#{items_url}?page=1&per_page=300&resource_id=#{item[:resource_id]}" \
+                           '&resource_type%5B%5D=refund&resource_type%5B%5D=chargeback')
+          .to_return(body: [item].to_json, headers: headers)
+      end
+
+      it 'sends the resource type filter as resource_type[] and returns payout items' do
+        expect(
+          manager.list_items(payload[:id], resource_id: item[:resource_id],
+                                           resource_type: %w[refund chargeback],
+                                           page: 1, per_page: 300)
+        ).to contain_exactly(a_kind_of(Fintoc::V1::PayoutItem).and(have_attributes(item)))
+      end
+    end
+
+    context 'when the items are not ready' do
+      before do
+        stub_request(:get, items_url).to_return(
+          status: 409,
+          body: { error: { code: 'payout_items_not_ready', type: 'invalid_request_error',
+                           message: 'Payout items are not ready yet.' } }.to_json,
+          headers: headers
+        )
+      end
+
+      it 'raises the payout items not ready error' do
+        expect { manager.list_items(payload[:id]) }
+          .to raise_error(Fintoc::Errors::PayoutItemsNotReadyError) { |error|
+            expect(error).to have_attributes(status: 409, code: 'payout_items_not_ready')
+          }
+      end
+    end
+  end
 end

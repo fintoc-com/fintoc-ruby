@@ -1,0 +1,16 @@
+{
+  "id": "poi_3MqBoT4TrNUp4eWQ1R0E1AUWkC0",
+  "object": "payout_item",
+  "amount": 10000,
+  "currency": "CLP",
+  "description": null,
+  "fee": 200,
+  "net": 9800,
+  "payout_id": "po_BO381oEATXonG6bj",
+  "resource_created_at": "2026-11-29T14:00:00Z",
+  "resource_id": "pi_N9rAWJSNpzD0MdWD",
+  "resource_metadata": {},
+  "resource_subtype": "debit_card",
+  "resource_succeeded_at": "2026-11-30T14:00:00Z",
+  "resource_type": "payment_intent"
+}
