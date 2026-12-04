@@ -1,4 +1,5 @@
 require 'fintoc/v1/resources/payout'
+require 'fintoc/v1/resources/payout_item'
 require 'fintoc/v1/resources/payment_intent'
 require 'fintoc/v1/resources/charge'
 require 'fintoc/v1/resources/refund'
@@ -32,6 +33,15 @@ module Fintoc
           @client.get(version: :v1)
                  .call("payouts/#{payout_id}/resources", resource_type:, **params)
                  .map { |data| build_resource(data) }
+        end
+
+        # The API expects the resource type filter as `resource_type[]`;
+        # `resource_type:` accepts a string or an array.
+        def list_items(payout_id, resource_type: nil, **params)
+          params[:'resource_type[]'] = Array(resource_type) unless resource_type.nil?
+          @client.get(version: :v1).call("payouts/#{payout_id}/items", **params).map do |data|
+            Fintoc::V1::PayoutItem.new(**data)
+          end
         end
 
         private

@@ -19,6 +19,7 @@ RSpec.describe Fintoc::V2::Managers::PaymentMethodsManager do
         account_number: '000000000000000000',
         account_type: 'clabe',
         interval: 'month',
+        interval_count: 1,
         max_amount: 100000,
         account_holder: { rfc: 'AAA010101AAA' },
         consent_documents: { contract: file_path, selfie: file_path,
@@ -28,7 +29,8 @@ RSpec.describe Fintoc::V2::Managers::PaymentMethodsManager do
     let(:expected_parts) do
       [
         'name="type"', 'name="customer"', 'name="mx_direct_debit[account_number]"',
-        'name="mx_direct_debit[max_amount]"', 'name="mx_direct_debit[account_holder][rfc]"',
+        'name="mx_direct_debit[interval_count]"', 'name="mx_direct_debit[max_amount]"',
+        'name="mx_direct_debit[account_holder][rfc]"',
         'name="mx_direct_debit[consent_documents][contract]"; filename="sample_document.pdf"',
         'name="mx_direct_debit[consent_documents][id_back]"; filename="sample_document.pdf"'
       ]

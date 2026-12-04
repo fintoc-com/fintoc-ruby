@@ -4,6 +4,7 @@
   "amount": 550000,
   "created_at": "2026-03-04T14:10:00Z",
   "currency": "CLP",
+  "items_status": "ready",
   "mode": "live",
   "recipient_account": {
     "holder_id": "111111111",

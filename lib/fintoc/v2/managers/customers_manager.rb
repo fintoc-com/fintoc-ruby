@@ -25,9 +25,9 @@ module Fintoc
           build_customer(data)
         end
 
-        def update(customer_id, metadata:, idempotency_key: nil)
+        def update(customer_id, idempotency_key: nil, **params)
           data = @client.patch(version: :v2, idempotency_key:)
-                        .call("customers/#{customer_id}", metadata:)
+                        .call("customers/#{customer_id}", **params)
           build_customer(data)
         end
 

@@ -23,6 +23,7 @@
   "redirect_url": "https://pay.fintoc.com/cs_li5531onlFDi235",
   "save_payment_method": null,
   "session_token": "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6ImNzX2xpNTUzMSJ9.iV2qAVrqYLuqxF4",
+  "set_as_default": null,
   "setup_intent": null,
   "split": null,
   "split_applied": null,

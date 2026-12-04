@@ -145,6 +145,8 @@ voucher = client.v1.refunds.voucher_url('refund_id') # => { url: '...' }
 # Payouts. `list_resources` returns payment intents, charges or refunds
 payouts = client.v1.payouts.list(status: 'succeeded')
 resources = client.v1.payouts.list_resources('payout_id', resource_type: 'payment_intent')
+# Payout items, when the payout's `items_status` is 'ready'
+items = client.v1.payouts.list_items('payout_id', resource_type: %w[refund chargeback])
 
 # Disputes
 disputes = client.v1.disputes.list(status: 'needs_response')
@@ -247,6 +249,7 @@ receipt = client.v2.transfers.receipt('transfer_id') # => { download_url: '...',
 customer = client.v2.customers.create(email: 'customer@example.com', name: 'Jon Snow')
 # Replaces the customer's metadata; omitted keys are removed
 customer = client.v2.customers.update('customer_id', metadata: { channel: 'digital' })
+customer = client.v2.customers.update('customer_id', default_payment_method: 'payment_method_id')
 payment_methods = client.v2.payment_methods.list(customer: 'customer_id')
 client.v2.payment_methods.cancel('payment_method_id')
 mandate = client.v2.payment_methods.mandate_document('payment_method_id')
@@ -628,6 +631,8 @@ transfer = client.v2.crossborder.transfers.get('crossborder_transfer_id')
 client.v2.crossborder.transfers.cancel('crossborder_transfer_id')
 # Test mode only: simulates the arrival of the pesos of a usdt_to_mx transfer
 client.v2.crossborder.transfers.simulate_credit('crossborder_transfer_id')
+# Test mode only: simulates the arrival of the crypto of a usdt_to_mx or usdc_to_mx transfer
+client.v2.crossborder.transfers.simulate_deposit('crossborder_transfer_id')
 ```
 
 #### Simulate
