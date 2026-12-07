@@ -497,7 +497,8 @@ RSpec.describe Fintoc::BaseClient do
       'charge_processing_fee_not_allowed' => 'ChargeProcessingFeeNotAllowedError',
       'invalid_phone_number' => 'InvalidPhoneNumberError',
       'forbidden' => 'ForbiddenError',
-      'installments_temporarily_unavailable' => 'InstallmentsTemporarilyUnavailableError'
+      'installments_temporarily_unavailable' => 'InstallmentsTemporarilyUnavailableError',
+      'mandate_expired' => 'MandateExpiredError'
     }.each do |code, klass|
       it "resolves the #{code} error" do
         expect(client.send(:error_class, code)).to eq(Fintoc::Errors.const_get(klass))
