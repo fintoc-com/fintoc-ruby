@@ -584,7 +584,7 @@ client.v2.recipients.delete('recipient_id')
 
 #### Crossborder
 
-Crossborder beneficiaries, quotes and transfers are under the `v2.crossborder` namespace.
+Crossborder beneficiaries, invoices, quotes and transfers are under the `v2.crossborder` namespace.
 Create a quote to lock the exchange rate, and accept it with a transfer to a beneficiary:
 
 ```ruby
@@ -620,6 +620,16 @@ usdc_quote = client.v2.crossborder.quotes.create(
 
 transfer = client.v2.crossborder.transfers.create(
   quote_id: quote.id, beneficiary_id: beneficiary.id, reference: 'Factura 123'
+)
+
+# To China or Hong Kong: fix the amount the cn_hk_bank beneficiary receives and attach an invoice
+cn_quote = client.v2.crossborder.quotes.create(
+  direction: 'mx_to_usd', target_amount: 500000, beneficiary_id: 'cn_hk_bank_beneficiary_id'
+)
+cn_quote.destination_country # => 'CN'
+invoice = client.v2.crossborder.invoices.create(file: 'invoice-001.pdf') # PDF path or IO
+client.v2.crossborder.transfers.create(
+  quote_id: cn_quote.id, beneficiary_id: 'cn_hk_bank_beneficiary_id', invoice_id: invoice.id
 )
 # usdt_to_mx and usdc_to_mx transfers require the network where the payer sends the funds
 client.v2.crossborder.transfers.create(quote_id: usdc_quote.id, network: 'ethereum')
