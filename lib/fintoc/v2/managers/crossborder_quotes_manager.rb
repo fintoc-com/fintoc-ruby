@@ -8,9 +8,9 @@ module Fintoc
           @client = client
         end
 
-        def create(direction:, source_amount:, idempotency_key: nil, **params)
+        def create(direction:, idempotency_key: nil, **params)
           data = @client.post(version: :v2, idempotency_key:)
-                        .call('crossborder/quotes', direction:, source_amount:, **params)
+                        .call('crossborder/quotes', direction:, **params)
           build_quote(data)
         end
 

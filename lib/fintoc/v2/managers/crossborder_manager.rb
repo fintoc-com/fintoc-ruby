@@ -1,4 +1,5 @@
 require 'fintoc/v2/managers/crossborder_beneficiaries_manager'
+require 'fintoc/v2/managers/crossborder_invoices_manager'
 require 'fintoc/v2/managers/crossborder_quotes_manager'
 require 'fintoc/v2/managers/crossborder_transfers_manager'
 
@@ -12,6 +13,10 @@ module Fintoc
 
         def beneficiaries
           @beneficiaries ||= CrossborderBeneficiariesManager.new(@client)
+        end
+
+        def invoices
+          @invoices ||= CrossborderInvoicesManager.new(@client)
         end
 
         def quotes

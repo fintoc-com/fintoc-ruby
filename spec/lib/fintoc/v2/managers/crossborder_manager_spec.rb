@@ -177,6 +177,27 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
       end
     end
 
+    describe '#create with a target amount' do
+      let(:params) do
+        { direction: 'mx_to_usd', target_amount: 500000, beneficiary_id: 'xbb_cn_hk_bank' }
+      end
+      let(:target_payload) do
+        payload.merge(destination_country: 'CN', payout_rail: 'local', source_amount: 9250000,
+                      target_amount: 500000)
+      end
+
+      before do
+        stub_request(:post, "#{base_url}/quotes")
+          .with(body: params.to_json)
+          .to_return(status: 201, body: target_payload.to_json, headers: headers)
+      end
+
+      it 'creates the quote without a source amount' do
+        expect(manager.create(**params))
+          .to be_a(Fintoc::V2::CrossborderQuote).and have_attributes(target_payload)
+      end
+    end
+
     describe '#get' do
       before do
         stub_request(:get, "#{base_url}/quotes/#{payload[:id]}")
@@ -207,6 +228,29 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
     end
   end
 
+  describe '#invoices' do
+    let(:manager) { client.crossborder.invoices }
+    let(:payload) { fixture('crossborder_invoice') }
+    let(:file_path) { 'spec/support/fixtures/sample_document.pdf' }
+
+    describe '#create' do
+      before do
+        stub_request(:post, "#{base_url}/invoices")
+          .with(headers: { 'Content-Type' => %r{\Amultipart/form-data},
+                           'Idempotency-Key' => 'invoice-create' }) do |request|
+          request.body.include?('name="file"; filename="sample_document.pdf"')
+        end
+          .to_return(status: 201, body: payload.to_json, headers: headers)
+      end
+
+      it 'uploads the file as multipart and returns the invoice' do
+        invoice = manager.create(file: file_path, idempotency_key: 'invoice-create')
+        expect(invoice).to be_a(Fintoc::V2::CrossborderInvoice).and have_attributes(payload)
+        expect(invoice.to_s).to eq("Crossborder invoice (#{payload[:id]}) - invoice-001.pdf")
+      end
+    end
+  end
+
   describe '#transfers' do
     let(:manager) { client.crossborder.transfers }
     let(:payload) { fixture('crossborder_transfer') }
@@ -216,7 +260,7 @@ RSpec.describe Fintoc::V2::Managers::CrossborderManager do
     describe '#create' do
       let(:params) do
         { quote_id: payload[:quote_id], beneficiary_id: payload[:beneficiary][:id],
-          reference: payload[:reference] }
+          invoice_id: 'xbi_2u6XjsX2BD3F8MzKQJf4Tr7Pcxw', reference: payload[:reference] }
       end
 
       before do
