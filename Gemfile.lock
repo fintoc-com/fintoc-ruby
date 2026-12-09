@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    fintoc (1.22.0)
+    fintoc (1.23.0)
       http
       money-rails
       tabulate
