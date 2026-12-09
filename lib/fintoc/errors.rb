@@ -104,6 +104,8 @@ module Fintoc
     class SplitSumMismatchError < FintocError; end
     class CreditSimulationUnavailableError < FintocError; end
     class DepositSimulationUnavailableError < FintocError; end
+    class InvalidOrganizationNameError < FintocError; end
+    class RetryWindowExpiredError < FintocError; end
 
     # 401 Unauthorized Errors
     class AuthenticationError < FintocError; end

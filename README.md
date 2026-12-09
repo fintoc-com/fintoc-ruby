@@ -264,6 +264,7 @@ payment_method = client.v2.payment_methods.create(
     account_number: '000000000000000000',
     account_type: 'clabe',
     interval: 'month',
+    interval_count: 1,
     max_amount: 100000,
     consent_documents: {
       contract: 'contract.pdf', selfie: 'selfie.jpg', id_front: 'front.jpg', id_back: 'back.jpg'
