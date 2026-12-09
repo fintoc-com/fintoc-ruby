@@ -498,7 +498,9 @@ RSpec.describe Fintoc::BaseClient do
       'invalid_phone_number' => 'InvalidPhoneNumberError',
       'forbidden' => 'ForbiddenError',
       'installments_temporarily_unavailable' => 'InstallmentsTemporarilyUnavailableError',
-      'mandate_expired' => 'MandateExpiredError'
+      'mandate_expired' => 'MandateExpiredError',
+      'invalid_organization_name' => 'InvalidOrganizationNameError',
+      'retry_window_expired' => 'RetryWindowExpiredError'
     }.each do |code, klass|
       it "resolves the #{code} error" do
         expect(client.send(:error_class, code)).to eq(Fintoc::Errors.const_get(klass))
