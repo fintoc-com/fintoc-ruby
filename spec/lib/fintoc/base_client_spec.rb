@@ -500,7 +500,8 @@ RSpec.describe Fintoc::BaseClient do
       'installments_temporarily_unavailable' => 'InstallmentsTemporarilyUnavailableError',
       'mandate_expired' => 'MandateExpiredError',
       'invalid_organization_name' => 'InvalidOrganizationNameError',
-      'retry_window_expired' => 'RetryWindowExpiredError'
+      'retry_window_expired' => 'RetryWindowExpiredError',
+      'invalid_curp' => 'InvalidCurpError'
     }.each do |code, klass|
       it "resolves the #{code} error" do
         expect(client.send(:error_class, code)).to eq(Fintoc::Errors.const_get(klass))
