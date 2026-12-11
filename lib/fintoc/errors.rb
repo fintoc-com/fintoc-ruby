@@ -106,6 +106,7 @@ module Fintoc
     class DepositSimulationUnavailableError < FintocError; end
     class InvalidOrganizationNameError < FintocError; end
     class RetryWindowExpiredError < FintocError; end
+    class InvalidCurpError < FintocError; end
 
     # 401 Unauthorized Errors
     class AuthenticationError < FintocError; end
