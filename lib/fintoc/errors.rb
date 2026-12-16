@@ -107,6 +107,7 @@ module Fintoc
     class InvalidOrganizationNameError < FintocError; end
     class RetryWindowExpiredError < FintocError; end
     class InvalidCurpError < FintocError; end
+    class InvoiceInvalidError < FintocError; end
 
     # 401 Unauthorized Errors
     class AuthenticationError < FintocError; end
@@ -257,6 +258,7 @@ module Fintoc
     class PaymentMethodTypeNotSupportedError < FintocError; end
     class PaymentMethodUnavailableError < FintocError; end
     class RecipientAccountNotAllowedError < FintocError; end
+    class DestinationNotEnabledError < FintocError; end
     class RequiredDocumentMissingError < FintocError; end
     class RootEntityNotSupportedViaApiError < FintocError; end
     class ShareholderDocumentNotRequiredError < FintocError; end

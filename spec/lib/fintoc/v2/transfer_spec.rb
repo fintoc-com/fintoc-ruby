@@ -47,6 +47,7 @@ RSpec.describe Fintoc::V2::Transfer do
       comment: 'Pago de credito 10451',
       reference_id: '150195',
       receipt_url: nil,
+      receipt_available_at: nil,
       tracking_key: nil,
       return_reason: nil,
       error_reason: nil,
@@ -79,6 +80,7 @@ RSpec.describe Fintoc::V2::Transfer do
         comment: 'Pago de credito 10451',
         reference_id: '150195',
         receipt_url: nil,
+        receipt_available_at: nil,
         tracking_key: nil,
         return_reason: nil,
         error_reason: nil,
@@ -237,6 +239,17 @@ RSpec.describe Fintoc::V2::Transfer do
       it 'refreshes the error reason' do
         expect { transfer.refresh }
           .to change { transfer.error_reason }.from(nil).to('insufficient_balance')
+      end
+    end
+
+    context 'when the receipt becomes available' do
+      let(:refreshed_data) do
+        data.merge(status: 'succeeded', receipt_available_at: '2020-04-17T00:05:00.000Z')
+      end
+
+      it 'refreshes the receipt availability' do
+        expect { transfer.refresh }
+          .to change { transfer.receipt_available_at }.from(nil).to('2020-04-17T00:05:00.000Z')
       end
     end
 
