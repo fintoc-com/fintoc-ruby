@@ -5,8 +5,8 @@ module Fintoc
     class Transfer
       attr_reader :id, :object, :amount, :currency, :direction, :status, :mode,
                   :post_date, :transaction_date, :comment, :reference_id, :receipt_url,
-                  :tracking_key, :return_reason, :error_reason, :counterparty, :account_number,
-                  :metadata, :created_at
+                  :receipt_available_at, :tracking_key, :return_reason, :error_reason,
+                  :counterparty, :account_number, :metadata, :created_at
 
       def initialize( # rubocop:disable Metrics/MethodLength
         id:,
@@ -22,6 +22,7 @@ module Fintoc
         comment: nil,
         reference_id: nil,
         receipt_url: nil,
+        receipt_available_at: nil,
         tracking_key: nil,
         return_reason: nil,
         error_reason: nil,
@@ -43,6 +44,7 @@ module Fintoc
         @comment = comment
         @reference_id = reference_id
         @receipt_url = receipt_url
+        @receipt_available_at = receipt_available_at
         @tracking_key = tracking_key
         @return_reason = return_reason
         @error_reason = error_reason
@@ -119,6 +121,7 @@ module Fintoc
         @comment = transfer.comment
         @reference_id = transfer.reference_id
         @receipt_url = transfer.receipt_url
+        @receipt_available_at = transfer.receipt_available_at
         @tracking_key = transfer.tracking_key
         @return_reason = transfer.return_reason
         @error_reason = transfer.error_reason
