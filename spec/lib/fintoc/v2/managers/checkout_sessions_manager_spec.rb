@@ -85,6 +85,15 @@ RSpec.describe Fintoc::V2::Managers::CheckoutSessionsManager do
         .to be_a(Fintoc::V2::CheckoutSession).and have_attributes(payload)
     end
 
+    it 'forwards metadata to merge into the session' do
+      stub_request(:post, "#{resource_url}/confirm")
+        .with(body: { metadata: { order_id: '123' } })
+        .to_return(status: 202, body: payload.to_json, headers: headers)
+
+      expect(manager.confirm(payload[:id], metadata: { order_id: '123' }))
+        .to be_a(Fintoc::V2::CheckoutSession)
+    end
+
     context 'when the card is declined' do
       before do
         stub_request(:post, "#{resource_url}/confirm").to_return(
