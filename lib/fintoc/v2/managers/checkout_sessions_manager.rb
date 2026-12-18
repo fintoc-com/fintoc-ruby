@@ -31,9 +31,9 @@ module Fintoc
           build_checkout_session(data)
         end
 
-        def confirm(checkout_session_id, idempotency_key: nil)
+        def confirm(checkout_session_id, idempotency_key: nil, **params)
           data = @client.post(version: :v2, idempotency_key:)
-                        .call("checkout_sessions/#{checkout_session_id}/confirm")
+                        .call("checkout_sessions/#{checkout_session_id}/confirm", **params)
           build_checkout_session(data)
         end
 

@@ -283,8 +283,9 @@ eligibility = client.v2.payment_intents.check_eligibility(
 checkout_session = client.v2.checkout_sessions.create(currency: 'CLP', flow: 'payment', amount: 5000)
 client.v2.checkout_sessions.expire('checkout_session_id')
 # Charge the card submitted to a `ui_mode: 'fields'` session. Call it again while
-# the session is still `in_progress` (202 Accepted) to get the result.
-checkout_session = client.v2.checkout_sessions.confirm('checkout_session_id')
+# the session is still `in_progress` (202 Accepted) to get the result. Optional
+# `metadata` is merged into the session and its payment intent.
+checkout_session = client.v2.checkout_sessions.confirm('checkout_session_id', metadata: { order_id: '123' })
 setup_intent = client.v2.setup_intents.get('setup_intent_id')
 
 # Products, subscriptions and invoices
