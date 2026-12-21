@@ -283,8 +283,9 @@ eligibility = client.v2.payment_intents.check_eligibility(
 checkout_session = client.v2.checkout_sessions.create(currency: 'CLP', flow: 'payment', amount: 5000)
 client.v2.checkout_sessions.expire('checkout_session_id')
 # Charge the card submitted to a `ui_mode: 'fields'` session. Call it again while
-# the session is still `in_progress` (202 Accepted) to get the result.
-checkout_session = client.v2.checkout_sessions.confirm('checkout_session_id')
+# the session is still `in_progress` (202 Accepted) to get the result. Optional
+# `metadata` is merged into the session and its payment intent.
+checkout_session = client.v2.checkout_sessions.confirm('checkout_session_id', metadata: { order_id: '123' })
 setup_intent = client.v2.setup_intents.get('setup_intent_id')
 
 # Products, subscriptions and invoices
@@ -625,20 +626,38 @@ transfer = client.v2.crossborder.transfers.create(
 
 # To China or Hong Kong: fix the amount the cn_hk_bank beneficiary receives and attach an invoice
 cn_quote = client.v2.crossborder.quotes.create(
-  direction: 'mx_to_usd', target_amount: 500000, beneficiary_id: 'cn_hk_bank_beneficiary_id'
+  direction: 'mx_to_cn_hk', target_amount: 500000, beneficiary_id: 'cn_hk_bank_beneficiary_id'
 )
 cn_quote.destination_country # => 'CN'
 invoice = client.v2.crossborder.invoices.create(file: 'invoice-001.pdf') # PDF path or IO
 client.v2.crossborder.transfers.create(
   quote_id: cn_quote.id, beneficiary_id: 'cn_hk_bank_beneficiary_id', invoice_id: invoice.id
 )
+
+# To the eurozone: an iban beneficiary with a bic, and the EUR cents it receives
+iban = client.v2.crossborder.beneficiaries.create(
+  holder_type: 'business',
+  business_name: 'Acme GmbH',
+  account_scheme: 'iban',
+  account_identifier: 'DE89370400440532013000',
+  country: 'DE',
+  bank_name: 'Commerzbank',
+  bic: 'COBADEFFXXX'
+)
+eur_quote = client.v2.crossborder.quotes.create(
+  direction: 'mx_to_eur', target_amount: 100000, beneficiary_id: iban.id
+)
+client.v2.crossborder.transfers.create(quote_id: eur_quote.id, beneficiary_id: iban.id)
+
+# usd_to_mx quotes can fix the pesos to receive instead of the dollars to send
+client.v2.crossborder.quotes.create(direction: 'usd_to_mx', target_amount: 2000000)
 # usdt_to_mx and usdc_to_mx transfers require the network where the payer sends the funds
 client.v2.crossborder.transfers.create(quote_id: usdc_quote.id, network: 'ethereum')
 transfer.funding_instructions[:clabe]
 transfers = client.v2.crossborder.transfers.list(status: %w[pending_funds failed], direction: 'mx_to_usd')
 transfer = client.v2.crossborder.transfers.get('crossborder_transfer_id')
 
-# usdt_to_mx and usdc_to_mx transfers waiting for their funds can be canceled
+# Transfers waiting for their funds (pending_funds) can be canceled, except usd_to_mx
 client.v2.crossborder.transfers.cancel('crossborder_transfer_id')
 # Test mode only: simulates the arrival of the pesos of a usdt_to_mx transfer
 client.v2.crossborder.transfers.simulate_credit('crossborder_transfer_id')
