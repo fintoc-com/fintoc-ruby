@@ -503,7 +503,8 @@ RSpec.describe Fintoc::BaseClient do
       'retry_window_expired' => 'RetryWindowExpiredError',
       'invalid_curp' => 'InvalidCurpError',
       'invoice_invalid' => 'InvoiceInvalidError',
-      'destination_not_enabled' => 'DestinationNotEnabledError'
+      'destination_not_enabled' => 'DestinationNotEnabledError',
+      'refund_not_allowed' => 'RefundNotAllowedError'
     }.each do |code, klass|
       it "resolves the #{code} error" do
         expect(client.send(:error_class, code)).to eq(Fintoc::Errors.const_get(klass))

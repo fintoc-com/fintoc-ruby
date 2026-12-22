@@ -148,6 +148,7 @@ module Fintoc
     class RecipientBlockedAccountError < FintocError; end
     class InvalidAccountVerificationError < FintocError; end
     class PaymentMethodNotRefundableError < FintocError; end
+    class RefundNotAllowedError < FintocError; end
     class ForbiddenError < FintocError; end
 
     # 404 Not Found Errors
