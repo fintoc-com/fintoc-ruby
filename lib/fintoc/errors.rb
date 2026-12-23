@@ -108,6 +108,7 @@ module Fintoc
     class RetryWindowExpiredError < FintocError; end
     class InvalidCurpError < FintocError; end
     class InvoiceInvalidError < FintocError; end
+    class InvoiceAlreadyUsedError < FintocError; end
 
     # 401 Unauthorized Errors
     class AuthenticationError < FintocError; end

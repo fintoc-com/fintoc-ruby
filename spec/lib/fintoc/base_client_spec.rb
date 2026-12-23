@@ -503,6 +503,7 @@ RSpec.describe Fintoc::BaseClient do
       'retry_window_expired' => 'RetryWindowExpiredError',
       'invalid_curp' => 'InvalidCurpError',
       'invoice_invalid' => 'InvoiceInvalidError',
+      'invoice_already_used' => 'InvoiceAlreadyUsedError',
       'destination_not_enabled' => 'DestinationNotEnabledError',
       'refund_not_allowed' => 'RefundNotAllowedError'
     }.each do |code, klass|
