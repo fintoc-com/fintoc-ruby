@@ -505,7 +505,8 @@ RSpec.describe Fintoc::BaseClient do
       'invoice_invalid' => 'InvoiceInvalidError',
       'invoice_already_used' => 'InvoiceAlreadyUsedError',
       'destination_not_enabled' => 'DestinationNotEnabledError',
-      'refund_not_allowed' => 'RefundNotAllowedError'
+      'refund_not_allowed' => 'RefundNotAllowedError',
+      'cvc_required' => 'CvcRequiredError'
     }.each do |code, klass|
       it "resolves the #{code} error" do
         expect(client.send(:error_class, code)).to eq(Fintoc::Errors.const_get(klass))
