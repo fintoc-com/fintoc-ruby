@@ -110,6 +110,7 @@ module Fintoc
     class InvoiceInvalidError < FintocError; end
     class InvoiceAlreadyUsedError < FintocError; end
     class CvcRequiredError < FintocError; end
+    class CvcNotRequiredError < FintocError; end
 
     # 401 Unauthorized Errors
     class AuthenticationError < FintocError; end
