@@ -153,6 +153,7 @@ module Fintoc
     class PaymentMethodNotRefundableError < FintocError; end
     class RefundNotAllowedError < FintocError; end
     class ForbiddenError < FintocError; end
+    class AccountNotRefreshableError < FintocError; end
 
     # 404 Not Found Errors
     class MissingResourceError < FintocError; end
