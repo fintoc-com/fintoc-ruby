@@ -34,6 +34,11 @@ RSpec.describe Fintoc::V1::Managers::RefreshIntentsManager do
         .to be_a(Fintoc::V1::RefreshIntent)
     end
 
+    it 'rejects an empty bank_account_ids instead of refreshing every account' do
+      expect { manager.create(link_token:, bank_account_ids: []) }
+        .to raise_error(ArgumentError, /bank_account_ids/)
+    end
+
     it 'raises AccountNotRefreshableError when an account cannot be refreshed' do
       stub_request(:post, collection_url)
         .with(query: { link_token:, 'bank_account_ids[]' => 'acc_one' })
