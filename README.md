@@ -117,6 +117,7 @@ movement = client.v1.movements.get('account_id', 'movement_id', link_token: 'lin
 
 # Refresh intents
 refresh_intent = client.v1.refresh_intents.create(link_token: 'link_token', refresh_type: 'only_last')
+refresh_intent = client.v1.refresh_intents.create(link_token: 'link_token', bank_account_ids: ['acc_123'])
 refresh_intents = client.v1.refresh_intents.list(link_token: 'link_token')
 
 # Fiscal data (invoices, tax returns and tax statements) of a link

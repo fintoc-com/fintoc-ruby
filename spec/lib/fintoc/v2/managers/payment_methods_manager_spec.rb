@@ -132,7 +132,11 @@ RSpec.describe Fintoc::V2::Managers::PaymentMethodsManager do
   end
 
   describe '#installments' do
-    let(:response) { { available_installments: [3, 6, 12] } }
+    let(:response) do
+      { available_installments: [3, 6],
+        installment_options: [{ count: 3, financed_by: 'merchant' },
+                              { count: 6, financed_by: 'issuer' }] }
+    end
 
     before do
       stub_request(:get, "#{resource_url}/installments")

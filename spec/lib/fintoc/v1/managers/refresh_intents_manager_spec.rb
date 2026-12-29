@@ -24,6 +24,29 @@ RSpec.describe Fintoc::V1::Managers::RefreshIntentsManager do
       expect(manager.create(link_token:, refresh_type: 'historical', idempotency_key: 'idem-key'))
         .to be_a(Fintoc::V1::RefreshIntent).and have_attributes(payload)
     end
+
+    it 'sends bank_account_ids as repeated bank_account_ids[] query parameters' do
+      url = "#{collection_url}?link_token=#{link_token}" \
+            '&bank_account_ids%5B%5D=acc_one&bank_account_ids%5B%5D=acc_two'
+      stub_request(:post, url).to_return(status: 201, body: payload.to_json, headers: headers)
+
+      expect(manager.create(link_token:, bank_account_ids: %w[acc_one acc_two]))
+        .to be_a(Fintoc::V1::RefreshIntent)
+    end
+
+    it 'raises AccountNotRefreshableError when an account cannot be refreshed' do
+      stub_request(:post, collection_url)
+        .with(query: { link_token:, 'bank_account_ids[]' => 'acc_one' })
+        .to_return(
+          status: 403,
+          body: { error: { type: 'invalid_request_error', code: 'account_not_refreshable',
+                           message: 'Account is not refreshable' } }.to_json,
+          headers: headers
+        )
+
+      expect { manager.create(link_token:, bank_account_ids: ['acc_one']) }
+        .to raise_error(Fintoc::Errors::AccountNotRefreshableError)
+    end
   end
 
   describe '#list' do

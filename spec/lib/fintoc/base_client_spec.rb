@@ -507,7 +507,8 @@ RSpec.describe Fintoc::BaseClient do
       'destination_not_enabled' => 'DestinationNotEnabledError',
       'refund_not_allowed' => 'RefundNotAllowedError',
       'cvc_required' => 'CvcRequiredError',
-      'cvc_not_required' => 'CvcNotRequiredError'
+      'cvc_not_required' => 'CvcNotRequiredError',
+      'account_not_refreshable' => 'AccountNotRefreshableError'
     }.each do |code, klass|
       it "resolves the #{code} error" do
         expect(client.send(:error_class, code)).to eq(Fintoc::Errors.const_get(klass))
