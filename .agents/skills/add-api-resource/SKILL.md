@@ -35,14 +35,7 @@ Add focused tests for declared fields, custom behavior, relevant failures, and r
 
 For this workflow, create synthetic fixtures and cassettes from the contract's examples or schemas, using fake credentials; never record against the API. VCR cassette paths derive from full RSpec descriptions and match method, URI, and body, not headers. WebMock can assert headers directly; with VCR, use manager expectations for new signing or idempotency options.
 
-Install missing dependencies with `bundle install`. Run affected specs first, then the full suite and RuboCop. `spec_helper.rb` defaults to VCR `record: :once`, which allows real traffic for missing cassettes; force `record: :none` when validating:
-
-```sh
-bundle exec ruby -Ilib -Ispec -r rspec/core -r spec_helper -e 'VCR.configure { |c| c.default_cassette_options = c.default_cassette_options.merge(record: :none) }; exit RSpec::Core::Runner.run(ARGV)' -- spec
-bundle exec rubocop
-```
-
-Replace `spec` with the affected spec paths for a focused run. Fix missing or mismatched cassettes without enabling recording.
+Install missing dependencies with `make setup`. Run `make test-file FILE=spec/path_spec.rb` for each affected spec, then `make lint`. Both `make test-file` and `make test` force VCR playback only. Fix missing or mismatched cassettes without enabling recording.
 
 ## Documentation and PR
 

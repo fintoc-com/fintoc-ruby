@@ -19,8 +19,10 @@ Gem::Specification.new do |spec|
   # spec.metadata["changelog_uri"] = "TODO: Put your gem's CHANGELOG.md URL here."
 
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
+    development_files = %w[AGENTS.md CLAUDE.md Makefile .worktreemanager.toml]
     `git ls-files -z`.split("\x0").reject do |f|
-      f.match(%r{\A(?:(?:test|spec|features|\.agents|\.claude)/|(?:AGENTS|CLAUDE)\.md\z)})
+      f.match?(%r{\A(?:test|spec|features|\.agents|\.claude)/}) ||
+        development_files.include?(f)
     end
   end
   spec.bindir        = 'exe'

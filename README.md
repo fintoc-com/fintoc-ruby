@@ -910,28 +910,22 @@ For more information, see the [Fintoc API documentation on idempotent requests](
 
 ### Dependencies
 
-This gem supports **Ruby 2.3+** but development requires modern tooling:
-
-- **Ruby:** 2.3+ (3.2+ recommended for development)
-- **Bundler:** 2.7+ (for development)
-- **Git:** For version control
+Development requires Ruby 3.2.2+, Bundler 2.7.1, Git and Make. No local services or API credentials are required.
 
 ### Setup
 
 ```bash
-# Clone the repository
 git clone https://github.com/fintoc-com/fintoc-ruby.git
 cd fintoc-ruby
-
-# Install dependencies (requires Bundler 2.7+)
-bundle install
-
-# Run tests
-bundle exec rspec
-
-# Run linting
-bundle exec rubocop
+make
+make setup
+make test-file FILE=spec/lib/fintoc/v1/link_spec.rb
+make lint
 ```
+
+`make` prints help offline. Both `make setup` and `make setup MODE=deps` run `bin/setup` to install the locked gems. You can repeat either command. `make teardown` leaves installed gems in place.
+
+Use `make test` for the full suite. Both Make test targets disable VCR recording, so a missing cassette fails instead of contacting the API. Direct RSpec and Rake commands retain their existing recording behavior.
 
 ## Contributing
 

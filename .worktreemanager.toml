@@ -1,0 +1,3 @@
+[scripts]
+setup = "make setup MODE=deps"
+teardown = "make teardown"
