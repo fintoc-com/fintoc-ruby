@@ -923,7 +923,7 @@ make test-file FILE=spec/lib/fintoc/v1/link_spec.rb
 make lint
 ```
 
-`make` prints help offline. Both `make setup` and `make setup MODE=deps` run `bin/setup` to install the locked gems. You can repeat either command. `make teardown` leaves installed gems in place.
+`make` prints help offline. `make setup` runs `bin/setup` to install the locked gems and is safe to repeat. `make teardown` leaves installed gems in place.
 
 Use `make test` for the full suite. Both Make test targets disable VCR recording, so a missing cassette fails instead of contacting the API. Direct RSpec and Rake commands retain their existing recording behavior.
 

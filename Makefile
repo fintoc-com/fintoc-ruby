@@ -1,7 +1,7 @@
 .PHONY: help setup teardown test test-file lint
 
 help:
-	@echo 'make setup [MODE=deps]  Install locked gems (both modes are identical)'
+	@echo 'make setup              Install locked gems'
 	@echo 'make test               Run all specs offline'
 	@echo 'make test-file FILE=spec/path_spec.rb  Run one spec file offline'
 	@echo 'make lint               Run RuboCop'
