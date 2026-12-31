@@ -55,3 +55,7 @@ jobs:
 
     - name: Run tests
       run: COVERAGE=true bundle exec rspec
+
+    - name: Test Make targets
+      if: matrix.ruby-version == '3.2'
+      run: bash spec/make_test.sh

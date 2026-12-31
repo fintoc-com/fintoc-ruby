@@ -9,7 +9,11 @@ Dir[File.join(File.dirname(__FILE__), 'support', 'shared_examples', '**', '*.rb'
 end
 
 VCR.configure do |c|
-  vcr_mode = /rec/i.match?(ENV.fetch('VCR_MODE', nil)) ? :all : :once
+  vcr_mode = case ENV.fetch('VCR_MODE', nil)
+             when 'none' then :none
+             when /rec/i then :all
+             else :once
+             end
 
   c.default_cassette_options = {
     record: vcr_mode,
