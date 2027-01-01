@@ -290,6 +290,9 @@ module Fintoc
     class ProviderUnavailableError < FintocError; end
     class InstallmentsTemporarilyUnavailableError < FintocError; end
 
+    # 504 Gateway Timeout Errors
+    class RequestTimeoutError < FintocError; end
+
     # Webhook Errors
     class WebhookSignatureError < FintocError; end
 
